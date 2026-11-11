@@ -17,3 +17,4 @@ The **OmniShizuku ADB Module System** enables Android enthusiasts and developers
    - Unlike Magisk modules which hook init stages, OmniShizuku modules operate via UID 2000 (`shell`) privileges, making them completely safe from bootloops.
 3. **Hot Toggling**:
    - Modules can be enabled or disabled instantly without restarting the Android operating system.
+

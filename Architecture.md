@@ -28,3 +28,4 @@ OmniShizuku is architected as an advanced multi-process, multi-layer framework c
    - Executes under `shell` or `su` contexts while maintaining strict compartmentalization to prevent domain leaks.
 3. **Automated Defect & Threat Remediation**:
    - Real-time sanity filters prevent shell escapes and protect system properties from arbitrary corruption.
+

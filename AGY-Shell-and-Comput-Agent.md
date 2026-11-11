@@ -25,3 +25,4 @@ Traditional Android terminal utilities fail silently when system permissions or 
    - Disables reporting triggers gracefully when Shizuku service is not running to avoid false positive error reports.
 4. **Auto-Fix Remediator**:
    - Ingests stderr logs and recommends immediate shell fixes (e.g. restarting ADB server, adjusting SELinux permissive flags for testing, or granting missing appops permissions).
+

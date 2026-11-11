@@ -46,50 +46,34 @@
 
 ## 🏛 System Architecture
 
-The following diagram illustrates how OmniShizuku coordinates between user-space applications, native daemons, and system server interfaces:
+OmniShizuku coordinates seamlessly between user-space applications, manager controls, privileged native daemons, and system server interfaces:
 
-```mermaid
-flowchart TD
-    subgraph Client Apps ["Client Apps & Tasker Plugins"]
-        A1["Client Application (Shizuku API)"]
-        A2["Tasker / Automation"]
-        A3["WallYou / Wallpaper Engine"]
-    end
-
-    subgraph OmniManager ["OmniShizuku Manager (moe.shizuku.manager)"]
-        M1["Compose UI Dashboard"]
-        M2["AGY Shell & Comput Agent"]
-        M3["Permission & App Manager"]
-        M4["Module Orchestrator"]
-    end
-
-    subgraph NativeServer ["OmniShizuku Server (rish / server-shared)"]
-        S1["Shizuku Service Binder (UID 2000 / 0)"]
-        S2["LocalShell & PTY Engine"]
-        S3["DFRoot & Kernel Exploit Sandbox"]
-        S4["NightDog Keep-Alive Daemon"]
-    end
-
-    subgraph AndroidOS ["Android OS Framework (API 26-37)"]
-        O1["System Server (ActivityManager / PackageManager)"]
-        O2["SELinux Policy Enforcement"]
-        O3["Binder IPC Driver"]
-    end
-
-    A1 -->|AIDL Binder IPC| S1
-    A2 -->|Intents / Broadcasts| M3
-    A3 -->|IPC| S1
-
-    M1 --> M2
-    M1 --> M3
-    M1 --> M4
-
-    M2 -->|PTY Pipes| S2
-    M4 -->|ADB Module Mounting| S1
-
-    S1 -->|Root / Shell Trampoline| O1
-    S3 -->|Kernel Sandbox| O2
-    S4 -->|Ping / Heartbeat| S1
+```text
++-------------------------------------------------------------------+
+|                   Client Apps & Tasker Plugins                    |
+|    - Shizuku Client Apps     - Tasker Automation    - WallYou     |
++---------------------------------+---------------------------------+
+                                  | (AIDL Binder IPC / Broadcasts)
+                                  v
++-------------------------------------------------------------------+
+|               OmniShizuku Manager (moe.shizuku.manager)           |
+|    - Jetpack Compose UI              - AGY Terminal Engine        |
+|    - Comput Autonomous Agent         - Virtualized Module Loader  |
++---------------------------------+---------------------------------+
+                                  | (PTY Pipes & Server IPC)
+                                  v
++-------------------------------------------------------------------+
+|                OmniShizuku Server (UID 2000 / UID 0)              |
+|    - Shizuku Service Binder          - rish PTY Client            |
+|    - NightDog Keep-Alive Daemon      - DFRoot Sandbox             |
++---------------------------------+---------------------------------+
+                                  | (Privileged System Trampoline)
+                                  v
++-------------------------------------------------------------------+
+|                   Android OS Platform (API 26 - 37)               |
+|    - ActivityManager / PackageManager Services                     |
+|    - Binder IPC Driver & SELinux Domain Transition                |
++-------------------------------------------------------------------+
 ```
 
 ---
@@ -169,6 +153,14 @@ Enables non-root and rooted devices to run modular enhancements:
 ---
 
 ## 🗺️ Roadmap & Release Milestones
+
+```text
+[v1.0.0 Alpha]              [v1.0.0 RC (Current)]             [v1.1.0 (Upcoming)]
+      |                              |                                |
+  Core Shizuku Refactor       AGY Comput Terminal             Android 17 Validation
+  Gradle 9.5 & JDK 21         0 Security Alerts               Multi-Device Mesh ADB
+  Multi-Module Structure      63/63 Automated Unit Tests      Extended Tasker Plugins
+```
 
 | Milestone | Status | Key Highlights |
 | :--- | :--- | :--- |
